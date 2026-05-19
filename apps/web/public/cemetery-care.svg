@@ -1,0 +1,56 @@
+<svg width="1200" height="880" viewBox="0 0 1200 880" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="880" rx="44" fill="#EDE6D8"/>
+  <path d="M0 610C166 512 298 542 436 586C598 638 782 634 1200 484V880H0V610Z" fill="#B6C497"/>
+  <path d="M0 680C192 598 372 632 542 686C740 748 928 744 1200 644V880H0V680Z" fill="#809B60"/>
+  <path d="M88 362C170 268 292 238 414 306C522 366 598 352 686 272C790 178 940 190 1038 290C1112 366 1152 468 1200 532V636C990 724 772 746 560 690C384 644 234 600 0 706V546C30 486 44 414 88 362Z" fill="#D8D0BF"/>
+  <path d="M86 595C218 555 334 562 450 602C610 657 770 670 1018 598" stroke="#EEE9DE" stroke-width="34" stroke-linecap="round"/>
+  <path d="M141 562C278 526 400 550 526 594" stroke="#C7BDAA" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 26"/>
+  <circle cx="191" cy="247" r="114" fill="#496D38"/>
+  <circle cx="125" cy="286" r="87" fill="#315D26"/>
+  <rect x="151" y="310" width="54" height="217" rx="25" fill="#6D4C35"/>
+  <circle cx="1029" cy="244" r="118" fill="#496D38"/>
+  <circle cx="1096" cy="292" r="86" fill="#315D26"/>
+  <rect x="1002" y="306" width="56" height="222" rx="26" fill="#6D4C35"/>
+  <g filter="url(#shadow)">
+    <path d="M514 284C514 218 568 164 634 164C700 164 754 218 754 284V520H514V284Z" fill="url(#stone)"/>
+    <rect x="478" y="500" width="312" height="80" rx="12" fill="url(#stoneBase)"/>
+  </g>
+  <path d="M586 267H682" stroke="#6F665A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M634 219V316" stroke="#6F665A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M566 386H704" stroke="#6F665A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M586 430H682" stroke="#6F665A" stroke-width="10" stroke-linecap="round"/>
+  <g>
+    <ellipse cx="632" cy="636" rx="134" ry="42" fill="#375A2B"/>
+    <circle cx="542" cy="618" r="25" fill="#F8F2DF"/>
+    <circle cx="588" cy="599" r="27" fill="#F4D886"/>
+    <circle cx="635" cy="621" r="29" fill="#FFFFFF"/>
+    <circle cx="682" cy="600" r="26" fill="#E9A49A"/>
+    <circle cx="728" cy="626" r="23" fill="#F8F2DF"/>
+  </g>
+  <g filter="url(#smallShadow)">
+    <rect x="846" y="536" width="82" height="92" rx="18" fill="#EFE9DD"/>
+    <path d="M846 566C846 543 864 524 887 524C910 524 928 543 928 566V574H846V566Z" fill="#EFE9DD"/>
+    <path d="M868 590H907" stroke="#756D62" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g filter="url(#smallShadow)">
+    <rect x="292" y="538" width="82" height="92" rx="18" fill="#EFE9DD"/>
+    <path d="M292 568C292 545 310 526 333 526C356 526 374 545 374 568V576H292V568Z" fill="#EFE9DD"/>
+    <path d="M314 592H353" stroke="#756D62" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <defs>
+    <filter id="shadow" x="430" y="136" width="408" height="500" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#3B3329" flood-opacity="0.26"/>
+    </filter>
+    <filter id="smallShadow" x="260" y="510" width="700" height="152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3B3329" flood-opacity="0.18"/>
+    </filter>
+    <linearGradient id="stone" x1="514" y1="164" x2="754" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F2E9"/>
+      <stop offset="1" stop-color="#BDB6AA"/>
+    </linearGradient>
+    <linearGradient id="stoneBase" x1="478" y1="500" x2="790" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8E1D5"/>
+      <stop offset="1" stop-color="#B8AFA1"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "mezarbakim",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mezar bakım hizmetleri için mobil marketplace, API ve admin panel monorepo başlangıcı.",
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "format": "prettier --write ."
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

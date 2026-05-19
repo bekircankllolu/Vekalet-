@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5efe4;
+}
+
+button {
+  cursor: pointer;
+}
+
+.screen-scroll {
+  height: 690px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.cemetery-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.4), transparent 22%),
+    linear-gradient(180deg, rgba(70, 112, 55, 0.22), rgba(38, 69, 31, 0.2)),
+    linear-gradient(145deg, #9fb77a 0%, #5f7a45 45%, #b9b09c 46%, #eee8da 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+}
+
+.cemetery-visual::before {
+  position: absolute;
+  inset: 58% -10% -12%;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.38) 0 18%, transparent 18% 24%, rgba(255, 255, 255, 0.3) 24% 48%, transparent 48% 54%, rgba(255, 255, 255, 0.3) 54% 78%, transparent 78%),
+    linear-gradient(180deg, #d8d0bf, #f5f0e6);
+  transform: skewY(-8deg);
+}
+
+.tree {
+  position: absolute;
+  top: -24px;
+  width: 105px;
+  height: 140px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #486f32 0 48%, #315520 49% 70%, transparent 71%);
+  opacity: 0.82;
+}
+
+.tree-left {
+  left: -30px;
+}
+
+.tree-right {
+  right: -28px;
+  top: -14px;
+}
+
+.stone {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  display: grid;
+  width: 94px;
+  height: 122px;
+  transform: translateX(-50%);
+  place-items: center;
+  align-content: center;
+  gap: 4px;
+  border-radius: 44px 44px 8px 8px;
+  background: linear-gradient(135deg, #eeeae1, #c9c4b9);
+  color: #272727;
+  text-align: center;
+  box-shadow: 0 16px 30px rgba(32, 31, 24, 0.25);
+}
+
+.stone-large {
+  top: 20%;
+  width: 128px;
+  height: 166px;
+  border-radius: 58px 58px 10px 10px;
+}
+
+.stone-compact {
+  top: 20%;
+  width: 66px;
+  height: 86px;
+  border-radius: 30px 30px 7px 7px;
+}
+
+.stone span {
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.stone small,
+.stone em {
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.stone-large span {
+  font-size: 15px;
+}
+
+.stone-large small,
+.stone-large em {
+  font-size: 12px;
+}
+
+.stone-compact span,
+.stone-compact small,
+.stone-compact em {
+  font-size: 7px;
+}
+
+.flowers {
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  width: 118px;
+  height: 40px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 22% 42%, #fff 0 7px, transparent 8px),
+    radial-gradient(circle at 38% 30%, #f7e8a4 0 7px, transparent 8px),
+    radial-gradient(circle at 52% 48%, #fff 0 8px, transparent 9px),
+    radial-gradient(circle at 68% 32%, #f2b9ae 0 7px, transparent 8px),
+    radial-gradient(circle at 50% 70%, #416b2e 0 35px, transparent 36px);
+}
+
+.vase {
+  position: absolute;
+  right: 16%;
+  bottom: 20%;
+  width: 42px;
+  height: 36px;
+  border-radius: 8px 8px 18px 18px;
+  background: linear-gradient(135deg, #f8f2e7, #beb5a3);
+  box-shadow: 0 10px 18px rgba(45, 36, 26, 0.25);
+}
+
+.cemetery-map {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border: 1px solid #e8dfd1;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 24% 28%, rgba(49, 93, 38, 0.16) 0 13%, transparent 14%),
+    radial-gradient(circle at 72% 66%, rgba(49, 93, 38, 0.18) 0 16%, transparent 17%),
+    linear-gradient(135deg, #eef1e7, #fffaf0);
+  box-shadow: 0 10px 24px rgba(58, 45, 25, 0.08);
+}
+
+.map-road {
+  position: absolute;
+  height: 34px;
+  width: 125%;
+  border-radius: 999px;
+  background: rgba(216, 208, 191, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.map-road-one {
+  left: -18%;
+  top: 42%;
+  transform: rotate(-18deg);
+}
+
+.map-road-two {
+  left: -12%;
+  top: 58%;
+  transform: rotate(28deg);
+}
+
+.map-marker {
+  position: absolute;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #315d26;
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(49, 93, 38, 0.32);
+}
+
+.map-marker-active {
+  outline: 4px solid rgba(49, 93, 38, 0.18);
+}
+
+.message-bubble {
+  max-width: 280px;
+  border: 1px solid #e8dfd1;
+  border-radius: 18px 18px 18px 6px;
+  background: #fff;
+  padding: 12px 14px;
+  box-shadow: 0 8px 20px rgba(58, 45, 25, 0.08);
+}
+
+.message-bubble-mine {
+  border-color: #315d26;
+  border-radius: 18px 18px 6px 18px;
+  background: #315d26;
+  color: #fff;
+}

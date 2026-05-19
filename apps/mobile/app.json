@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Vefa",
+    "slug": "mezarbakim",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "vefa",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mezarbakim.vefa"
+    },
+    "android": {
+      "package": "com.mezarbakim.vefa"
+    },
+    "plugins": ["expo-secure-store", "expo-location", "expo-camera"]
+  }
+}
