@@ -6,13 +6,10 @@ import {
   CheckCircle2,
   ChevronDown,
   User,
-  CalendarDays,
   MessageSquare,
   Sparkles,
-  HandHeart,
   Flower2,
-  Camera,
-  Gift,
+  Crown,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
@@ -29,12 +26,37 @@ const cities = [
   'Tokat', 'Trabzon', 'Tunceli', 'Uşak', 'Van', 'Yalova', 'Yozgat', 'Zonguldak',
 ];
 
-const services = [
-  { id: 'clean', label: 'Mezar Temizliği', price: 500, icon: Sparkles },
-  { id: 'dua', label: 'Fatiha ve Dua', price: 300, icon: HandHeart },
-  { id: 'flower', label: 'Çiçek Bırakma', price: 200, icon: Flower2 },
-  { id: 'proof', label: 'Fotoğraf / Video Kanıtı', price: 100, icon: Camera },
-  { id: 'package', label: 'Bayram Paketi', price: 900, icon: Gift },
+const packages = [
+  {
+    id: 'temel',
+    label: 'Temel Bakım',
+    sublabel: 'Temizlik + Fatiha + Fotoğraf',
+    price: 750,
+    icon: Sparkles,
+    iconBg: 'bg-emerald-light',
+    iconColor: 'text-emerald',
+    popular: false,
+  },
+  {
+    id: 'tam',
+    label: 'Tam Bakım',
+    sublabel: 'Temel + Taze çiçek bırakma',
+    price: 950,
+    icon: Flower2,
+    iconBg: 'bg-gold-light',
+    iconColor: 'text-gold',
+    popular: true,
+  },
+  {
+    id: 'premium',
+    label: 'Bayram & Premium',
+    sublabel: 'Tam Bakım + Öncelikli hizmet',
+    price: 1350,
+    icon: Crown,
+    iconBg: 'bg-parchment',
+    iconColor: 'text-sage',
+    popular: false,
+  },
 ];
 
 const PLATFORM_FEE = 0.2;
@@ -43,7 +65,7 @@ type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 export function RequestForm() {
   const revealRef = useRef<HTMLDivElement>(null);
-  const [selectedServices, setSelectedServices] = useState<string[]>(['clean', 'dua', 'proof']);
+  const [selectedPackage, setSelectedPackage] = useState<string>('tam');
   const [city, setCity] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -61,20 +83,14 @@ export function RequestForm() {
     return () => observer.disconnect();
   }, []);
 
-  const toggleService = (id: string) =>
-    setSelectedServices((prev) =>
-      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
-    );
-
-  const subtotal = services
-    .filter((s) => selectedServices.includes(s.id))
-    .reduce((sum, s) => sum + s.price, 0);
+  const selectedPkg = packages.find((p) => p.id === selectedPackage) ?? packages[1]!;
+  const subtotal = selectedPkg.price;
   const platformFee = Math.round(subtotal * PLATFORM_FEE);
   const total = subtotal + platformFee;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedServices.length || !city || !name || !phone) return;
+    if (!selectedPackage || !city || !name || !phone) return;
     setFormState('submitting');
 
     const { error } = await supabase.from('lead_requests').insert({
@@ -83,7 +99,7 @@ export function RequestForm() {
       city,
       cemetery_name: cemeteryName || null,
       plot_info: plotInfo || null,
-      services: selectedServices,
+      services: [selectedPackage],
       note: note || null,
       total_kurus: total * 100,
     });
@@ -253,37 +269,47 @@ export function RequestForm() {
               </div>
             </div>
 
-            {/* Step 3: Services */}
+            {/* Step 3: Package */}
             <div className="card">
               <h3 className="text-base font-bold text-ink flex items-center gap-2">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald text-white text-xs font-black">3</span>
-                Hizmet Seçimi *
+                Paket Seçimi *
               </h3>
-              <p className="mt-1 text-xs text-muted">Birden fazla seçebilirsiniz</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {services.map((service) => {
-                  const Icon = service.icon;
-                  const active = selectedServices.includes(service.id);
+              <p className="mt-1 text-xs text-muted">Bir paket seçin</p>
+              <div className="mt-4 grid gap-3">
+                {packages.map((pkg) => {
+                  const Icon = pkg.icon;
+                  const active = selectedPackage === pkg.id;
                   return (
                     <button
-                      key={service.id}
+                      key={pkg.id}
                       type="button"
-                      onClick={() => toggleService(service.id)}
+                      onClick={() => setSelectedPackage(pkg.id)}
                       className={[
-                        'flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all duration-150',
+                        'flex items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-150',
                         active
                           ? 'border-emerald bg-emerald-light ring-1 ring-emerald/30'
                           : 'border-line bg-white hover:border-sage/40 hover:bg-parchment',
                       ].join(' ')}
                     >
-                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${active ? 'bg-emerald' : 'bg-parchment'}`}>
-                        <Icon className={active ? 'text-white' : 'text-stone'} size={18} />
+                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${active ? 'bg-emerald' : pkg.iconBg}`}>
+                        <Icon className={active ? 'text-white' : pkg.iconColor} size={20} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-sm font-bold ${active ? 'text-emerald' : 'text-ink'}`}>
-                          {service.label}
+                        <div className="flex items-center gap-2">
+                          <p className={`text-sm font-bold ${active ? 'text-emerald' : 'text-ink'}`}>
+                            {pkg.label}
+                          </p>
+                          {pkg.popular && (
+                            <span className="rounded-full bg-gold px-2 py-0.5 text-2xs font-bold text-white">Popüler</span>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted mt-0.5">{pkg.sublabel}</p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <p className={`text-base font-black ${active ? 'text-emerald' : 'text-ink'}`}>
+                          {pkg.price.toLocaleString('tr-TR')} ₺
                         </p>
-                        <p className="text-xs text-muted">{service.price.toLocaleString('tr-TR')} ₺</p>
                       </div>
                       <div className={[
                         'h-5 w-5 shrink-0 rounded-full border-2 transition-all',
@@ -324,7 +350,7 @@ export function RequestForm() {
             {/* Submit */}
             <button
               type="submit"
-              disabled={formState === 'submitting' || !selectedServices.length}
+              disabled={formState === 'submitting' || !selectedPackage}
               className={[
                 'btn-primary w-full justify-center py-4 text-base',
                 formState === 'submitting' ? 'opacity-70 cursor-not-allowed' : '',
@@ -364,26 +390,22 @@ export function RequestForm() {
             <div className="sticky top-24 card">
               <h3 className="text-base font-bold text-ink">Fiyat Özeti</h3>
 
-              {selectedServices.length === 0 ? (
-                <p className="mt-3 text-sm text-muted">Henüz hizmet seçilmedi.</p>
-              ) : (
-                <div className="mt-4 space-y-2">
-                  {services
-                    .filter((s) => selectedServices.includes(s.id))
-                    .map((s) => {
-                      const Icon = s.icon;
-                      return (
-                        <div key={s.id} className="flex items-center justify-between text-sm">
-                          <span className="flex items-center gap-2 text-muted">
-                            <Icon size={13} className="text-stone" />
-                            {s.label}
-                          </span>
-                          <span className="font-semibold text-ink">{s.price.toLocaleString('tr-TR')} ₺</span>
-                        </div>
-                      );
-                    })}
-                </div>
-              )}
+              <div className="mt-4">
+                {(() => {
+                  const Icon = selectedPkg.icon;
+                  return (
+                    <div className={`flex items-center gap-3 rounded-2xl p-3 ${selectedPkg.iconBg}`}>
+                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/60`}>
+                        <Icon className={selectedPkg.iconColor} size={18} />
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-ink">{selectedPkg.label}</p>
+                        <p className="text-xs text-muted">{selectedPkg.sublabel}</p>
+                      </div>
+                    </div>
+                  );
+                })()}
+              </div>
 
               <div className="mt-4 border-t border-line pt-4 space-y-2">
                 <div className="flex justify-between text-sm">

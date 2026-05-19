@@ -1,105 +1,105 @@
 import { useEffect, useRef } from 'react';
-import { Sparkles, HandHeart, Flower2, Camera, Gift, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, Gift, Crown, CheckCircle2, ArrowRight, Camera, HandHeart, Flower2 } from 'lucide-react';
 
-const services = [
+const packages = [
   {
     icon: Sparkles,
-    title: 'Mezar Temizliği',
+    title: 'Temel Bakım',
+    subtitle: 'Mezar temizliği + Fatiha + Fotoğraf kanıtı',
     description:
-      'Mezar taşı, çevresi ve zemin özenle temizlenir. Biriken yaprak, toz ve yabani otlar alınır. Kabrin genel görünümü itinalı biçimde düzenlenir.',
-    price: '500',
-    duration: '45–60 dk',
-    includes: ['Taş yüzey temizliği', 'Çevre düzenleme', 'Yabani ot temizleme', 'Genel bakım'],
+      'Sevdiklerinizin kabri özenle temizlenir, Fatiha-i Şerif okunur ve tüm süreç fotoğraflı kanıtla size iletilir.',
+    price: '750',
+    oldPrice: null,
+    duration: '60–75 dk',
     accent: 'emerald',
     popular: false,
-  },
-  {
-    icon: HandHeart,
-    title: 'Fatiha ve Dua',
-    description:
-      'Hizmet verenimiz kabir başında El-Fatiha okur, geçmişleriniz için dua eder. Tüm süreç video ile belgelenerek size iletilir.',
-    price: '300',
-    duration: '15–20 dk',
-    includes: ['El-Fatiha okunması', 'Kabir duası', 'Video belgeleme', 'Konum kaydı'],
-    accent: 'gold',
-    popular: true,
+    badge: null,
+    includes: [
+      { icon: Sparkles, text: 'Mezar taşı ve çevre temizliği' },
+      { icon: HandHeart, text: 'Kabir başında El-Fatiha okunması' },
+      { icon: Camera, text: 'Zaman ve konum damgalı fotoğraflar' },
+      { icon: Camera, text: 'Hizmet sonrası video raporu' },
+    ],
   },
   {
     icon: Flower2,
-    title: 'Çiçek Bırakma',
+    title: 'Tam Bakım',
+    subtitle: 'Temel Bakım + Taze çiçek bırakma',
     description:
-      'Taze çiçekler mezara özenle yerleştirilir. Çiçek türü tercihlerinize göre belirlenir; gül, karanfil veya mevsim çiçekleri seçilebilir.',
-    price: '200',
-    duration: '15 dk',
-    includes: ['Taze çiçek temini', 'Özenli yerleştirme', 'Fotoğraflı kanıt', 'Seçim esnekliği'],
-    accent: 'emerald',
-    popular: false,
+      'Temel bakım hizmetlerine ek olarak mezara taze çiçek bırakılır. Gül, karanfil veya mevsim çiçeği tercih edebilirsiniz.',
+    price: '950',
+    oldPrice: null,
+    duration: '75–90 dk',
+    accent: 'gold',
+    popular: true,
+    badge: 'En Çok Tercih Edilen',
+    includes: [
+      { icon: Sparkles, text: 'Mezar taşı ve çevre temizliği' },
+      { icon: HandHeart, text: 'Kabir başında El-Fatiha okunması' },
+      { icon: Flower2, text: 'Taze çiçek temini ve özenli yerleştirme' },
+      { icon: Camera, text: 'Zaman ve konum damgalı fotoğraflar' },
+    ],
   },
   {
-    icon: Camera,
-    title: 'Fotoğraf / Video Kanıtı',
+    icon: Crown,
+    title: 'Bayram & Premium',
+    subtitle: 'Tam Bakım + Ekstra özen + Öncelikli hizmet',
     description:
-      'Her hizmet, zaman damgalı fotoğraf ve videolarla belgelenir. Konum bilgisi de eklenerek platformda güvenle saklanan kanıtlar size iletilir.',
-    price: '100',
-    duration: 'Tüm süreç',
-    includes: ['Zaman damgalı fotoğraflar', 'Konum kaydı', 'Güvenli saklama', 'Anlık bildirim'],
+      'Dini bayramlar ve özel günler için hazırlanmış kapsamlı paket. Öncelikli hizmet veren ataması ve kapsamlı video belgeleme dahil.',
+    price: '1.350',
+    oldPrice: '1.600',
+    duration: '90–120 dk',
     accent: 'sage',
     popular: false,
-  },
-  {
-    icon: Gift,
-    title: 'Bayram Paketi',
-    description:
-      'Dini bayramlar öncesinde özel hazırlanmış komple bakım paketi. Temizlik, çiçek bırakma ve dua hizmetleri bir arada, özel bayram indirimiyle.',
-    price: '900',
-    duration: '90–120 dk',
-    includes: ['Tam mezar temizliği', 'Taze çiçek', 'Fatiha ve dua', 'Komple belgeleme'],
-    accent: 'gold',
-    popular: false,
     badge: 'Bayram Özel',
+    includes: [
+      { icon: Sparkles, text: 'Detaylı mezar ve çevre temizliği' },
+      { icon: HandHeart, text: 'El-Fatiha ve genişletilmiş dua' },
+      { icon: Flower2, text: 'Premium taze çiçek buketi' },
+      { icon: Camera, text: 'Kapsamlı fotoğraf + video raporu' },
+    ],
   },
 ];
 
-const accentMap: Record<string, { bg: string; text: string; border: string; tagBg: string; tagText: string }> = {
+const accentMap = {
   emerald: {
-    bg: 'bg-emerald-light',
-    text: 'text-emerald',
-    border: 'border-emerald/20',
-    tagBg: 'bg-emerald-light',
-    tagText: 'text-emerald',
+    iconBg: 'bg-emerald-light',
+    iconText: 'text-emerald',
+    badge: 'bg-emerald text-white',
+    tag: 'bg-emerald-light text-emerald',
+    button: 'btn-primary',
+    border: '',
+    checkText: 'text-emerald',
   },
   gold: {
-    bg: 'bg-gold-light',
-    text: 'text-gold',
-    border: 'border-gold/20',
-    tagBg: 'bg-gold-light',
-    tagText: 'text-gold',
+    iconBg: 'bg-gold-light',
+    iconText: 'text-gold',
+    badge: 'bg-gold text-white',
+    tag: 'bg-gold-light text-gold',
+    button: 'btn-primary',
+    border: 'ring-2 ring-gold/40',
+    checkText: 'text-gold',
   },
   sage: {
-    bg: 'bg-emerald-light',
-    text: 'text-sage',
-    border: 'border-sage/20',
-    tagBg: 'bg-parchment',
-    tagText: 'text-stone',
+    iconBg: 'bg-parchment',
+    iconText: 'text-sage',
+    badge: 'bg-sage text-white',
+    tag: 'bg-parchment text-stone',
+    button: 'btn-primary',
+    border: '',
+    checkText: 'text-sage',
   },
 };
-
-const defaultAccent = accentMap.emerald!;
 
 export function Services() {
   const revealRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      },
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
       { threshold: 0.08 },
     );
-    const els = revealRef.current?.querySelectorAll('.reveal');
-    els?.forEach((el) => observer.observe(el));
+    revealRef.current?.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
@@ -108,105 +108,123 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="reveal mx-auto max-w-2xl text-center">
-          <span className="section-label">Hizmetlerimiz</span>
+          <span className="section-label">Hizmet Paketleri</span>
           <h2 className="section-title mt-3">
-            Her İhtiyaca Uygun{' '}
-            <span className="text-emerald">Kabir Bakım Hizmeti</span>
+            İhtiyacınıza Uygun{' '}
+            <span className="text-emerald">Paketi Seçin</span>
           </h2>
           <p className="section-subtitle mt-4">
-            Sevdiklerinize olan saygı ve sevginizi en iyi şekilde ifade etmeniz için kapsamlı
-            hizmet seçeneklerimiz hazır. Tek tek ya da birlikte tercih edebilirsiniz.
+            Her paket; mezar temizliği, dua ve fotoğraflı teslim kanıtını kapsar.
+            İhtiyacınıza göre çiçek ve premium seçenekler eklenebilir.
           </p>
         </div>
 
-        {/* Services grid */}
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, i) => {
-            const Icon = service.icon;
-            const accent = accentMap[service.accent] ?? defaultAccent;
+        {/* Packages grid */}
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {packages.map((pkg, i) => {
+            const Icon = pkg.icon;
+            const accent = accentMap[pkg.accent as keyof typeof accentMap];
+
             return (
               <div
-                key={service.title}
+                key={pkg.title}
                 className={[
-                  'reveal card-hover relative flex flex-col',
-                  `reveal-delay-${Math.min(i + 1, 4)}`,
-                  service.popular ? 'ring-2 ring-gold/40' : '',
+                  'reveal card flex flex-col relative',
+                  `reveal-delay-${i + 1}`,
+                  accent.border,
+                  pkg.popular ? 'shadow-card' : '',
                 ].join(' ')}
               >
-                {/* Popular badge */}
-                {service.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-gold px-4 py-1 text-xs font-bold text-white shadow-sm">
-                      En Çok Tercih Edilen
-                    </span>
-                  </div>
-                )}
-                {/* Bayram badge */}
-                {service.badge && (
-                  <div className="absolute -top-3 right-4">
-                    <span className="inline-flex items-center rounded-full bg-gold-light px-3 py-1 text-xs font-bold text-gold border border-gold/20">
-                      {service.badge}
+                {/* Badge */}
+                {pkg.badge && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+                    <span className={`inline-flex items-center rounded-full px-4 py-1 text-xs font-bold shadow-sm ${accent.badge}`}>
+                      {pkg.badge}
                     </span>
                   </div>
                 )}
 
-                {/* Icon */}
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${accent.bg}`}>
-                  <Icon className={accent.text} size={24} />
-                </div>
-
-                {/* Content */}
-                <div className="mt-4 flex-1">
-                  <h3 className="text-lg font-bold text-ink">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">{service.description}</p>
-
-                  {/* Includes */}
-                  <ul className="mt-4 space-y-1.5">
-                    {service.includes.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm text-stone">
-                        <CheckCircle2 className="shrink-0 text-emerald" size={14} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Footer */}
-                <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+                {/* Icon + title */}
+                <div className="flex items-start gap-4">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${accent.iconBg}`}>
+                    <Icon className={accent.iconText} size={24} />
+                  </div>
                   <div>
-                    <span className="text-2xl font-bold text-ink">{service.price}₺</span>
-                    <span className="ml-1 text-xs text-muted">başlangıç</span>
+                    <h3 className="text-lg font-bold text-ink">{pkg.title}</h3>
+                    <p className="text-xs font-medium text-muted mt-0.5">{pkg.subtitle}</p>
                   </div>
-                  <span className={`tag ${accent.tagBg} ${accent.tagText}`}>
-                    {service.duration}
-                  </span>
+                </div>
+
+                {/* Description */}
+                <p className="mt-4 text-sm leading-6 text-muted">{pkg.description}</p>
+
+                {/* Includes */}
+                <ul className="mt-5 space-y-2.5 flex-1">
+                  {pkg.includes.map((item) => {
+                    const ItemIcon = item.icon;
+                    return (
+                      <li key={item.text} className="flex items-center gap-2.5 text-sm text-stone">
+                        <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${accent.iconBg}`}>
+                          <ItemIcon className={accent.iconText} size={11} />
+                        </div>
+                        {item.text}
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* Price + CTA */}
+                <div className="mt-6 border-t border-line pt-5">
+                  <div className="flex items-end justify-between">
+                    <div>
+                      {pkg.oldPrice && (
+                        <p className="text-sm text-muted line-through">{pkg.oldPrice} ₺</p>
+                      )}
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-3xl font-black text-ink">{pkg.price}</span>
+                        <span className="text-sm font-semibold text-ink">₺</span>
+                        <span className="text-xs text-muted">/ hizmet</span>
+                      </div>
+                    </div>
+                    <span className={`tag text-xs ${accent.tag}`}>{pkg.duration}</span>
+                  </div>
+                  <a href="#talep-formu" className="btn-primary mt-4 w-full justify-center text-sm py-3">
+                    Bu Paketi Seç
+                    <ArrowRight size={15} />
+                  </a>
                 </div>
               </div>
             );
           })}
+        </div>
 
-          {/* Custom package card */}
-          <div className="reveal reveal-delay-4 card flex flex-col items-center justify-center bg-gradient-to-br from-emerald/5 to-emerald/10 text-center border-emerald/20 border-2 border-dashed">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-light">
-              <Gift className="text-emerald" size={26} />
-            </div>
-            <h3 className="mt-4 text-lg font-bold text-ink">Özel Paket Oluşturun</h3>
-            <p className="mt-2 text-sm text-muted leading-6">
-              İhtiyaçlarınıza özel bir bakım paketi oluşturmak için bizimle iletişime geçin.
-            </p>
-            <a href="#talep-formu" className="btn-primary mt-5 text-sm py-2.5">
-              Paket Oluştur
-              <ArrowRight size={15} />
-            </a>
+        {/* What's always included */}
+        <div className="reveal mt-10 rounded-4xl border border-line bg-white p-6 shadow-soft">
+          <p className="text-center text-sm font-bold text-ink mb-4">Her pakette dahil olan standart hizmetler</p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { icon: CheckCircle2, text: 'Kimlik doğrulamalı hizmet veren' },
+              { icon: CheckCircle2, text: 'GPS konum ve zaman kaydı' },
+              { icon: CheckCircle2, text: 'Fotoğraflı teslim kanıtı' },
+              { icon: CheckCircle2, text: 'Hizmet sonrası bildirim' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.text} className="flex items-center gap-2 text-sm text-stone">
+                  <Icon className="shrink-0 text-emerald" size={15} />
+                  {item.text}
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Bottom note */}
-        <div className="reveal mt-12 rounded-3xl border border-gold/20 bg-gold-light px-6 py-5 text-center">
-          <p className="text-sm font-semibold text-stone">
-            <span className="font-bold text-gold-700 mr-1" style={{ color: '#A07030' }}>Not:</span>
-            Tüm hizmetlerimiz, dini hassasiyetlere uygun, saygılı ve özenli biçimde gerçekleştirilmektedir.
-            Hizmet verenlerimiz Müslüman hassasiyetlerine ve kabir ziyareti adabına hakim kişilerden oluşmaktadır.
+        {/* Religious note */}
+        <div className="reveal mt-5 rounded-3xl border border-gold/20 bg-gold-light px-6 py-4 text-center">
+          <p className="text-sm font-medium text-stone leading-6">
+            <span className="font-bold mr-1" style={{ color: '#A07030' }}>Not:</span>
+            Tüm hizmetlerimiz İslam'ın kabir ziyareti adabına uygun, saygılı ve özenli biçimde gerçekleştirilmektedir.
+            Hizmet verenlerimiz dini hassasiyetlere vakıf, güvenilir kişilerden oluşmaktadır.
           </p>
         </div>
       </div>
