@@ -70,11 +70,11 @@ const testimonials = [
   },
 ];
 
-function Stars({ count }: { count: number }) {
+function Stars({ count, size = 16 }: { count: number; size?: number }) {
   return (
-    <div className="flex gap-0.5">
+    <div className="flex gap-1">
       {[...Array(count)].map((_, i) => (
-        <Star key={i} className="text-gold" size={14} fill="currentColor" />
+        <Star key={i} className="text-gold" size={size} fill="currentColor" />
       ))}
     </div>
   );
@@ -150,21 +150,34 @@ export function Testimonials() {
         </div>
 
         {/* Summary rating bar */}
-        <div className="reveal mt-10 grid gap-4 rounded-4xl border border-line bg-white p-6 shadow-soft sm:grid-cols-3">
-          <div className="flex flex-col items-center justify-center text-center">
-            <span className="font-display text-5xl font-bold text-emerald">4.9</span>
-            <Stars count={5} />
-            <span className="mt-1 text-xs text-muted">Ortalama Puan</span>
+        <div className="reveal mt-10 grid rounded-4xl border border-line bg-white shadow-soft sm:grid-cols-3">
+          {/* Stat 1 — Ortalama Puan */}
+          <div className="flex flex-col items-center justify-center gap-3 px-8 py-8 text-center">
+            <span className="font-display text-6xl font-bold leading-none text-emerald">4.9</span>
+            <div className="flex items-center gap-1">
+              <Stars count={5} />
+            </div>
+            <div>
+              <p className="text-sm font-bold text-ink">Ortalama Puan</p>
+              <p className="mt-0.5 text-xs text-muted">1.200+ değerlendirmeden</p>
+            </div>
           </div>
-          <div className="flex flex-col items-center justify-center text-center border-y border-line sm:border-x sm:border-y-0 py-4 sm:py-0">
-            <span className="font-display text-5xl font-bold text-gold">1.200+</span>
-            <span className="mt-1 text-sm font-semibold text-muted">Tamamlanan Hizmet</span>
-            <span className="text-xs text-stone">ve her biri belgelenmiş</span>
+
+          {/* Dividers */}
+          <div className="flex flex-col items-center justify-center gap-3 border-y border-line px-8 py-8 text-center sm:border-x sm:border-y-0">
+            <span className="font-display text-6xl font-bold leading-none text-gold">1.200+</span>
+            <div>
+              <p className="text-sm font-bold text-ink">Tamamlanan Hizmet</p>
+              <p className="mt-0.5 text-xs text-muted">ve her biri belgelenmiş</p>
+            </div>
           </div>
-          <div className="flex flex-col items-center justify-center text-center">
-            <span className="font-display text-5xl font-bold text-emerald">98%</span>
-            <span className="mt-1 text-sm font-semibold text-muted">Müşteri Memnuniyeti</span>
-            <span className="text-xs text-stone">doğrulanmış yorumlara göre</span>
+
+          <div className="flex flex-col items-center justify-center gap-3 px-8 py-8 text-center">
+            <span className="font-display text-6xl font-bold leading-none text-emerald">98%</span>
+            <div>
+              <p className="text-sm font-bold text-ink">Müşteri Memnuniyeti</p>
+              <p className="mt-0.5 text-xs text-muted">doğrulanmış yorumlara göre</p>
+            </div>
           </div>
         </div>
       </div>
