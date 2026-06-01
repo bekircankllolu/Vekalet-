@@ -49,7 +49,7 @@ supabase/           Migrations and seed data
 
 ### apps/api — Fastify API
 
-- Entry: `src/server.ts` — registers plugins and mounts all route modules under `/auth`, `/graves`, `/services`, `/orders`, `/payments`, `/reviews`, `/push-tokens`
+- Entry: `src/server.ts` — registers plugins and mounts all route modules under `/auth`, `/graves`, `/services`, `/orders`, `/payments`, `/reviews`, `/push-tokens`. Note: both `orderRoutes` and `proofRoutes` are registered under the `/orders` prefix (proof endpoints are namespaced as order sub-routes)
 - Config: `src/config.ts` — Zod-validated env schema. Reads `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `JWT_SECRET`, optional iyzico keys
 - Auth: `src/plugins/auth.ts` — `app.authenticate` preHandler: validates Bearer token via Supabase, fetches `profiles.role`, sets `request.userContext = { id, role }`
 - All routes use `app.addHook('preHandler', app.authenticate)` and access `request.userContext.role` for RBAC
@@ -70,7 +70,13 @@ Order lifecycle: `pending_payment` → `open` → `accepted` → `in_progress` �
 
 Platform fee is 20% (`PLATFORM_FEE_RATE = 0.2` in shared-types). Provider payout = subtotal (no fee deducted from provider side).
 
-### apps/web
+### apps/website (active)
+
+The main public site under active development. `src/App.tsx` composes section components from `src/components/` (`Navbar`, `Hero`, `HowItWorks`, `Services`, `Trust`, `Testimonials`, `RequestForm`, `Footer`).
+
+**Important architectural note:** unlike `apps/mobile`, the website does NOT call the Fastify API. It talks to Supabase directly from the browser via the anon-key client in `src/lib/supabase.ts` (env vars `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`). `RequestForm` captures leads by inserting into a `lead_requests` table — which is **not defined in `supabase/migrations/`**; that table (and its RLS insert policy for anonymous users) must be created out-of-band before the form works.
+
+### apps/web (askıda)
 
 Single-page React marketing site (`src/App.tsx`). Static with no API calls — for landing/SEO. Color palette is warm earth tones with a dark green (`#315d26`) as primary.
 
@@ -90,6 +96,8 @@ Copy `.env.example` to `apps/api/.env` and populate:
 - `IYZICO_*` — optional; payment integration is a stub for now
 
 Mobile needs `EXPO_PUBLIC_API_URL`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY` in `apps/mobile/.env`.
+
+Website needs `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in `apps/website/.env` (Vite only exposes `VITE_`-prefixed vars to the client).
 
 ## Integration stubs
 
