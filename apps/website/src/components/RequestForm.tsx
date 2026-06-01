@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -7,11 +8,14 @@ import {
   ChevronDown,
   User,
   MessageSquare,
+  Calendar,
   Sparkles,
   Flower2,
   Crown,
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { useAuth } from '../lib/auth';
+import { buildPackage, getServices, type ServiceCatalog } from '../lib/api';
+import { savePendingOrder, submitPendingOrder } from '../lib/order';
 
 const cities = [
   'Adana', 'Adıyaman', 'Afyonkarahisar', 'Ağrı', 'Aksaray', 'Amasya', 'Ankara', 'Antalya',
@@ -64,6 +68,8 @@ const PLATFORM_FEE = 0.2;
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
 export function RequestForm() {
+  const navigate = useNavigate();
+  const { session, profile } = useAuth();
   const revealRef = useRef<HTMLDivElement>(null);
   const [selectedPackage, setSelectedPackage] = useState<string>('tam');
   const [city, setCity] = useState('');
@@ -71,8 +77,16 @@ export function RequestForm() {
   const [phone, setPhone] = useState('');
   const [cemeteryName, setCemeteryName] = useState('');
   const [plotInfo, setPlotInfo] = useState('');
+  const [scheduledDate, setScheduledDate] = useState('');
   const [note, setNote] = useState('');
   const [formState, setFormState] = useState<FormState>('idle');
+  const [catalog, setCatalog] = useState<ServiceCatalog | null>(null);
+
+  useEffect(() => {
+    getServices()
+      .then(setCatalog)
+      .catch((err) => console.error('Hizmet kataloğu alınamadı:', err));
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -84,33 +98,53 @@ export function RequestForm() {
   }, []);
 
   const selectedPkg = packages.find((p) => p.id === selectedPackage) ?? packages[1]!;
-  const subtotal = selectedPkg.price;
+  // Fiyatı katalogdan hesapla (otorite API'de); katalog gelmeden paket etiketini göster.
+  const built = catalog ? buildPackage(selectedPackage, catalog) : null;
+  const subtotal = built ? Math.round(built.subtotalKurus / 100) : selectedPkg.price;
   const platformFee = Math.round(subtotal * PLATFORM_FEE);
   const total = subtotal + platformFee;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedPackage || !city || !name || !phone) return;
-    setFormState('submitting');
+    if (!selectedPackage || !city || !name || !phone || !scheduledDate) return;
 
-    const { error } = await supabase.from('lead_requests').insert({
-      full_name: name,
-      phone,
+    const payload = {
+      selectedPackage,
       city,
-      cemetery_name: cemeteryName || null,
-      plot_info: plotInfo || null,
-      services: [selectedPackage],
-      note: note || null,
-      total_kurus: total * 100,
-    });
+      name,
+      phone,
+      cemeteryName,
+      plotInfo,
+      note,
+      scheduledDate,
+    };
 
-    if (error) {
-      console.error('Talep kaydedilemedi:', error);
+    // Giriş yapılmamışsa: talebi sakla, kayda yönlendir; auth sonrası tamamlanır.
+    if (!session) {
+      savePendingOrder(payload);
+      navigate('/kayit');
+      return;
+    }
+
+    // Sağlayıcılar talep oluşturamaz.
+    if (profile?.role === 'provider') {
+      navigate('/saglayici/isler');
+      return;
+    }
+
+    if (!catalog) {
       setFormState('error');
       return;
     }
 
-    setFormState('success');
+    setFormState('submitting');
+    try {
+      const orderId = await submitPendingOrder(payload, catalog);
+      navigate(`/odeme/${orderId}`);
+    } catch (err) {
+      console.error('Sipariş oluşturulamadı:', err);
+      setFormState('error');
+    }
   };
 
   if (formState === 'success') {
@@ -266,6 +300,23 @@ export function RequestForm() {
                     />
                   </div>
                 </div>
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-stone" htmlFor="date">
+                    Tercih Edilen Tarih *
+                  </label>
+                  <div className="relative">
+                    <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone/50" size={16} />
+                    <input
+                      id="date"
+                      type="date"
+                      min={new Date().toISOString().slice(0, 10)}
+                      className="input-field pl-10"
+                      value={scheduledDate}
+                      onChange={(e) => setScheduledDate(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -362,7 +413,7 @@ export function RequestForm() {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
-                  Talebiniz İletiliyor...
+                  Sipariş oluşturuluyor...
                 </>
               ) : formState === 'error' ? (
                 <>
@@ -372,7 +423,7 @@ export function RequestForm() {
               ) : (
                 <>
                   <Send size={18} />
-                  Talebi Gönder
+                  {session ? 'Talebi Oluştur ve Öde' : 'Devam Et'}
                 </>
               )}
             </button>
